@@ -89,7 +89,7 @@ Those are historical example values, not universal requirements. The current com
 I used the [Proxmox VE Community Scripts](https://community-scripts.github.io/ProxmoxVE/) project and chose its Default installation. It is community-maintained, not an official AdGuard or Proxmox installer. AdGuard Home also documents other installation methods in its [Getting Started guide](https://adguard-dns.io/kb/adguard-home/getting-started/).
 
 1. Sign in to your Proxmox host and open its shell.
-2. Visit the current [AdGuard Home script page](https://community-scripts.github.io/ProxmoxVE/scripts?id=adguard) and use its current **Install** flow. The project can update its installation command, so I avoid keeping a potentially stale command here.
+2. Visit the current [AdGuard Home script page](https://community-scripts.org/scripts/adguard?id=adguard) and use its current **Install** flow. The project can update its installation command, so I avoid keeping a potentially stale command here.
 3. Review the available choices, including the container operating system and the default or advanced setup options.
 4. Check the proposed CPU, memory, swap, and disk allocations against your host before continuing.
 5. Complete the installation and wait for the container to be created.
@@ -104,6 +104,8 @@ I used the [Proxmox VE Community Scripts](https://community-scripts.github.io/Pr
 On first start, AdGuard Home presents a browser-based setup wizard. The initial page is commonly available on port `3000`; use the address shown by your installation, not an address copied from another homelab.
 
 For example only, a lab might open `http://192.0.2.10:3000`. `192.0.2.10` is a documentation-only example address and will not point to your container.
+
+The wizard configures two different services: the web administration interface is where you manage AdGuard Home in a browser, while the DNS listener receives lookups from your devices (commonly on port `53`). The initial setup page on port `3000` is only the wizard; it is not necessarily the port you will use for the dashboard afterward. Keep these addresses and ports distinct when configuring devices or checking for conflicts.
 
 1. Open the setup address shown by your installation.
 2. Choose the web administration interface and port that fit your network and the services already using those ports.
@@ -259,7 +261,7 @@ My physical host is a Lenovo ThinkPad T480 running Proxmox VE. AdGuard Home runs
 - [AdGuard Home DNS encryption guide](https://adguard-dns.io/kb/adguard-home/encryption/)
 - [Proxmox VE](https://www.proxmox.com/en/products/proxmox-virtual-environment/overview)
 - [Proxmox VE Community Scripts](https://community-scripts.github.io/ProxmoxVE/)
-- [AdGuard Home Community Script](https://community-scripts.github.io/ProxmoxVE/scripts?id=adguard)
+- [AdGuard Home Community Script](https://community-scripts.org/scripts/adguard?id=adguard)
 
 ## Conclusion
 
